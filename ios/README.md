@@ -34,8 +34,8 @@
 2. وصّل الآيفون بالكابل واضغط "ثق بهذا الكمبيوتر".
 3. اسحب `SpeedSign.ipa` إلى Sideloadly، اكتب Apple ID الخاص بك، واضغط **Start**.
 4. على الآيفون:
-   - iOS 16 وما بعده: `الإعدادات ← الخصوصية والأمان ← وضع المطوّر` فعّله وأعد التشغيل.
-   - `الإعدادات ← عام ← إدارة الأجهزة والـ VPN` ← ثق بحسابك.
+   - iOS 16 وما بعده: `Settings → Privacy & Security → Developer Mode` فعّله، ثم **Restart** ثم **Turn On**.
+   - `Settings → General → VPN & Device Management` ← اختر بريد Apple ID تحت **Developer App** ← **Trust**.
 
 > مع Apple ID مجاني ينتهي التوقيع بعد **7 أيام**؛ أعد الخطوة 3 لتجديده.
 > للتخلص من ذلك تحتاج حساب Apple Developer (99$ سنوياً) والتثبيت عبر TestFlight.
