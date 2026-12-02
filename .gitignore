@@ -18,3 +18,6 @@ ios/Payload/
 ios/*.ipa
 xcuserdata/
 .DS_Store
+
+# Local Claude Code config
+.claude/

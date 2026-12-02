@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <title>حد السرعة</title>
+  <style>
+    :root { color-scheme: dark; --red: #d7191c; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #000; color: #fff;
+      font-family: -apple-system, "SF Arabic", "Segoe UI", Tahoma, sans-serif; }
+    main { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    canvas#view { max-width: 100%; max-height: 100%; display: none; }
+    video, canvas#frame { display: none; }
+
+    #start { text-align: center; padding: 24px; max-width: 420px; }
+    #start h1 { font-size: 28px; margin: 0 0 8px; }
+    #start p { color: #bbb; line-height: 1.6; margin: 0 0 24px; }
+    button, label.button { display: block; width: 100%; padding: 16px; margin: 10px 0; border: 0;
+      border-radius: 14px; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; }
+    button.primary { background: #fff; color: #000; }
+    label.button { background: #222; color: #fff; }
+    button:disabled { opacity: .4; }
+    input[type=file] { display: none; }
+
+    #badge { position: fixed; top: calc(env(safe-area-inset-top) + 16px); left: 16px;
+      width: 104px; height: 104px; border-radius: 50%; background: #fff; border: 12px solid var(--red);
+      color: #000; display: none; align-items: center; justify-content: center;
+      font-size: 38px; font-weight: 800; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+    #status { position: fixed; bottom: calc(env(safe-area-inset-bottom) + 12px); inset-inline: 12px;
+      text-align: center; font-size: 14px; color: #ccc; text-shadow: 0 1px 2px #000; }
+    #toolbar { position: fixed; top: calc(env(safe-area-inset-top) + 16px); right: 16px; display: none; gap: 8px; }
+    #toolbar button, #toolbar label { width: auto; margin: 0; padding: 10px 14px; font-size: 15px;
+      background: rgba(0,0,0,.55); color: #fff; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="start">
+      <h1>كاشف إشارات حد السرعة</h1>
+      <p>وجّه الكاميرا الخلفية نحو إشارة حد السرعة. يعمل كل شيء داخل المتصفح على جهازك ولا تُرسل الصور لأي مكان.</p>
+      <button id="camera" class="primary" disabled>تشغيل الكاميرا</button>
+      <label class="button" for="photo">تجربة بصورة من الجهاز</label>
+    </div>
+    <canvas id="view"></canvas>
+  </main>
+
+  <div id="toolbar">
+    <button id="stop" type="button">إيقاف</button>
+    <label for="photo">صورة</label>
+  </div>
+  <div id="badge" aria-live="polite"></div>
+  <div id="status">جارٍ تحميل OpenCV…</div>
+
+  <input id="photo" type="file" accept="image/*">
+  <video id="video" playsinline muted></video>
+  <canvas id="frame"></canvas>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
