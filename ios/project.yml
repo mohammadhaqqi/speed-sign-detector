@@ -1,0 +1,53 @@
+# XcodeGen spec: `xcodegen generate` (run in this folder) creates SpeedSign.xcodeproj.
+# Run scripts/fetch_opencv.sh first so Frameworks/opencv2.framework exists.
+name: SpeedSign
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  SpeedSign:
+    type: application
+    platform: iOS
+    sources:
+      - path: SpeedSign
+        excludes:
+          - "Resources/**"
+      - path: SpeedSign/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.speedsign
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: SpeedSign/SpeedSign-Bridging-Header.h
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        CLANG_CXX_LIBRARY: libc++
+        HEADER_SEARCH_PATHS:
+          - $(SRCROOT)/SpeedSign/Core
+          - $(SRCROOT)/SpeedSign/Bridge
+        FRAMEWORK_SEARCH_PATHS:
+          - $(SRCROOT)/Frameworks
+        ENABLE_BITCODE: NO
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "حد السرعة"
+        INFOPLIST_KEY_NSCameraUsageDescription: "يستخدم التطبيق الكاميرا لاكتشاف إشارات حد السرعة."
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+    dependencies:
+      - framework: Frameworks/opencv2.framework
+        embed: false
+      - sdk: Accelerate.framework
+      - sdk: AVFoundation.framework
+      - sdk: CoreMedia.framework
+      - sdk: CoreVideo.framework
+      - sdk: CoreGraphics.framework
+      - sdk: QuartzCore.framework
+      - sdk: libz.tbd
+      - sdk: libc++.tbd
+    scheme: {}

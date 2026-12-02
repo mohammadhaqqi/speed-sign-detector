@@ -1,0 +1,2 @@
+include ':libaries:opencv'
+include ':openCVTutorial2MixedProcessing'

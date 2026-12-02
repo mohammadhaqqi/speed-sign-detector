@@ -1,0 +1,53 @@
+name: Build iOS app (unsigned .ipa)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache OpenCV framework
+        uses: actions/cache@v4
+        with:
+          path: ios/Frameworks
+          key: opencv-ios-4.10.0
+
+      - name: Download OpenCV
+        run: sh scripts/fetch_opencv.sh
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (no code signing)
+        run: |
+          xcodebuild \
+            -project SpeedSign.xcodeproj \
+            -scheme SpeedSign \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/SpeedSign.app Payload/
+          zip -qry SpeedSign.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpeedSign-ipa
+          path: ios/SpeedSign.ipa
