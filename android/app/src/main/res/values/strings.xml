@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">حد السرعة</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="point_camera">وجّه الكاميرا نحو إشارة حد السرعة</string>
+    <string name="opencv_failed">تعذّر تحميل OpenCV</string>
+    <string name="model_failed">تعذّر تحميل نموذج الشبكة العصبية (40.xml)</string>
+</resources>

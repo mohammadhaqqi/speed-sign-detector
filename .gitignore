@@ -11,6 +11,10 @@ openCVTutorial2MixedProcessing/src/jniLibs/
 openCVTutorial2MixedProcessing/src/main/obj/
 openCVTutorial2MixedProcessing/src/main/libs/
 
+# Android (new project)
+**/.cxx/
+android/*.apk
+
 # iOS
 ios/Frameworks/
 ios/SpeedSign.xcodeproj/
